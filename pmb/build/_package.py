@@ -24,6 +24,7 @@ from pmb.core.context import Context, get_context
 from pmb.core.pkgrepo import pkgrepo_relative_path
 from pmb.helpers import logging
 from pmb.helpers.exceptions import BuildFailedError, CommandFailedError, NonBugError
+from pmb.helpers.package import remove_self_depends
 from pmb.types import CrossCompile
 
 from .backend import BootstrapStage, run_abuild
@@ -87,13 +88,7 @@ def get_depends(context: Context, apkbuild: Apkbuild) -> list[str]:
         ret += apkbuild["checkdepends"]
     if not context.ignore_depends:
         ret += apkbuild["depends"]
-    ret = sorted(set(ret))
-
-    # Don't recurse forever when a package depends on itself (#948)
-    for pkgname in [apkbuild["pkgname"], *apkbuild["subpackages"].keys()]:
-        if pkgname in ret:
-            logging.verbose(apkbuild["pkgname"] + ": ignoring dependency on itself: " + pkgname)
-            ret.remove(pkgname)
+    ret = sorted(remove_self_depends(apkbuild, list(set(ret))))
 
     # FIXME: is this needed? is this sensible?
     return list(filter(lambda x: not x.startswith("!"), ret))
@@ -660,6 +655,8 @@ def packages(
         if src:
             depends_build.append("rsync")
 
+        depends_host = remove_self_depends(apkbuild, depends_host)
+        depends_build = remove_self_depends(apkbuild, depends_build)
         if hostchroot == buildchroot:
             pmb.chroot.apk.install(set(depends_host + depends_build), hostchroot, build=False)
         else:

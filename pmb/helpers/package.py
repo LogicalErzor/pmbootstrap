@@ -15,7 +15,7 @@ from typing import overload
 import pmb.helpers.pmaports
 import pmb.helpers.repo
 import pmb.parse.version
-from pmb.core.apk_package import ApkPackage
+from pmb.core.apk_package import Apkbuild, ApkPackage
 from pmb.core.arch import Arch
 from pmb.helpers import logging
 from pmb.meta import Cache
@@ -55,6 +55,28 @@ def check_version_constraints(pkgname_with_op: str, version: str) -> bool:
 
     logging.verbose(f"check_version_constraints: ignoring {pkgname_with_op}")
     return True
+
+
+def remove_self_depends(apkbuild: Apkbuild, depends: list[str]) -> list[str]:
+    """
+    Remove dependencies to itself to break a recursive dependency loop.
+
+    :param apkbuild:
+    :param depends: A list of dependencies. Will be mutated and returned.
+    :returns: The modified dependency list.
+
+    E.g. ModemManager depend on its own version of libmm-glib, which is build in the
+    same build step.
+    """
+    # dict with pkgname_without_version: pkgname_with_version
+    without_versions = {pmb.helpers.package.remove_operators(depend): depend for depend in depends}
+
+    # Don't recurse forever when a package depends on itself (#948)
+    for pkgname in [apkbuild["pkgname"], *apkbuild["subpackages"].keys()]:
+        if pkgname in without_versions:
+            logging.verbose(f"{apkbuild['pkgname']}: ignoring dependency on itself: {pkgname}")
+            depends.remove(without_versions[pkgname])
+    return depends
 
 
 @overload

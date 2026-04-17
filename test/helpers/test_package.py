@@ -5,9 +5,42 @@
 from _pytest.monkeypatch import MonkeyPatch
 
 import pmb.helpers.package
-from pmb.core.apk_package import ApkPackage
+from pmb.core.apk_package import Apkbuild, ApkPackage
 from pmb.core.arch import Arch
-from pmb.helpers.package import check_version_constraints, depends_recurse, remove_operators
+from pmb.helpers.package import (
+    check_version_constraints,
+    depends_recurse,
+    remove_operators,
+    remove_self_depends,
+)
+
+
+def test_remove_self_depends() -> None:
+    modemmanager = Apkbuild(
+        arch=["all"],
+        depends=["dbus", "libmm-glib=1.25.96-r20", "mobile-broadband-provider-info", "polkit"],
+        pkgname="musl",
+        provides=[],
+        version="1.2.5-r21",
+        origin=None,
+        provider_priority=None,
+        timestamp=None,
+        from_pmaports=False,
+        subpackages={
+            "modemmanager-systemd": None,
+            "libmm-glib": None,
+            "modemmanager-lang": None,
+        },
+    )
+    depends = ["libmm-glib=1.25.96-r20", "linux-headers", "vala"]
+    filtered = remove_self_depends(modemmanager, depends)
+    assert set(depends) == {"linux-headers", "vala"}
+    assert set(filtered) == {"linux-headers", "vala"}
+
+    depends = ["libmm-glibnot=1.25.96-r20", "linux-headers", "vala"]
+    filtered = remove_self_depends(modemmanager, depends)
+    assert set(depends) == {"libmm-glibnot=1.25.96-r20", "linux-headers", "vala"}
+    assert set(filtered) == {"libmm-glibnot=1.25.96-r20", "linux-headers", "vala"}
 
 
 def test_remove_operators() -> None:
