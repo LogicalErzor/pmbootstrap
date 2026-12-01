@@ -5,5 +5,5 @@ Sources for the keys (must be identical, there's a testcase that verifies this):
 	http://git.alpinelinux.org/cgit/aports/tree/main/alpine-keys?h=master
 	alpine-keys package
 
-In addition, this key holds keys for the official postmarketOS repository:
-	https://build.postmarketos.org
+In addition, this key holds keys for the official Nura repository:
+	https://build.nura.eco

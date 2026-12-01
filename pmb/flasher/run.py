@@ -38,7 +38,7 @@ def run(
         raise RuntimeError(
             f"action {action} is not configured for method {method}! You can"
             " use the '--method' option to specify a different flash method."
-            " See also: <https://wiki.postmarketos.org/wiki/Deviceinfo_flash_methods>"
+            " See also: <https://wiki.nura.eco/wiki/Deviceinfo_flash_methods>"
         )
 
     # Variable setup
@@ -50,7 +50,7 @@ def run(
             "Your device does not have 'vbmeta' partition specified; set"
             " 'deviceinfo_flash_fastboot_partition_vbmeta' or"
             " 'deviceinfo_flash_heimdall_partition_vbmeta' in deviceinfo file. See also:"
-            " <https://postmarketos.org/deviceinfo>"
+            " <https://nura.eco/deviceinfo>"
         )
 
     if (
@@ -60,7 +60,7 @@ def run(
     ):
         raise NonBugError(
             "'vendor_boot' is only supported with 'deviceinfo_header_version'"
-            " >= 3. See also: <https://postmarketos.org/deviceinfo>"
+            " >= 3. See also: <https://nura.eco/deviceinfo>"
         )
 
     # dtbo flasher requires dtbo partition to be explicitly specified
@@ -68,7 +68,7 @@ def run(
         raise RuntimeError(
             "Your device does not have 'dtbo' partition specified; set"
             " 'deviceinfo_flash_fastboot_partition_dtbo' in deviceinfo file."
-            " See also: <https://postmarketos.org/deviceinfo>"
+            " See also: <https://nura.eco/deviceinfo>"
         )
 
     if no_reboot and ("flash" not in action or method != "heimdall-bootimg"):

@@ -15,7 +15,7 @@ from pmb.helpers import logging
 def previous_install(path: Path) -> bool:
     """
     Search the disk for possible existence of a previous installation of
-    pmOS. We temporarily mount the possible pmOS_boot partition as
+    Nura. We temporarily mount the possible pmOS_boot partition as
     /dev/diskp1 inside the native chroot to check the label from there.
 
     :param path: path to disk block device (e.g. /dev/mmcblk0)
@@ -52,7 +52,7 @@ def mount_disk(path: Path) -> None:
     pmb.helpers.mount.bind_file(path, Chroot.native() / "dev/install")
     if previous_install(path):
         if not pmb.helpers.cli.confirm(
-            "WARNING: This device has a previous installation of pmOS. CONTINUE?"
+            "WARNING: This device has a previous installation of Nura. CONTINUE?"
         ):
             raise RuntimeError("Aborted.")
     else:

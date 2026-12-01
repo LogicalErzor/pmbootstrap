@@ -96,7 +96,7 @@ class Chroot:
         # before but it should be fixed.
         arch = pmb.parse.deviceinfo().arch
         # FIXME: We will remove the arch property from deviceinfo soon, so don't bother fixing this
-        # type error. See https://gitlab.postmarketos.org/postmarketOS/pmaports/-/issues/4353
+        # type error. See https://gitlab.nura.eco/nura/pmaports/-/issues/4353
         if arch is not None:  # type: ignore[comparison-overlap]
             return arch
 

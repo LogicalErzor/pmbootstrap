@@ -15,7 +15,7 @@ from pmb.core.arch import Arch
 from pmb.core.context import get_context
 from pmb.helpers.exceptions import NonBugError
 
-_ERROR_MSG: Final[str] = "kconfig check failed! More info: https://postmarketos.org/kconfig"
+_ERROR_MSG: Final[str] = "kconfig check failed! More info: https://nura.eco/kconfig"
 
 
 class KConfigCheck:

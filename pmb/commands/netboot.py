@@ -14,7 +14,7 @@ from pmb.helpers.exceptions import NonBugError
 
 def start_nbd_server(device: str, replace: bool, ip: str = "172.16.42.2", port: int = 9999) -> None:
     """
-    Start nbd server in chroot_native with pmOS rootfs.
+    Start nbd server in chroot_native with Nura rootfs.
 
     :param ip: IP address to serve nbd server for
     :param port: port of nbd server
@@ -46,7 +46,7 @@ def start_nbd_server(device: str, replace: bool, ip: str = "172.16.42.2", port: 
     logging.info(f"Running nbd server for {device} on {ip} port {port}.")
 
     while True:
-        logging.info("Waiting for postmarketOS device to appear...")
+        logging.info("Waiting for Nura device to appear...")
 
         # Try to bind to the IP ourselves before handing it to nbd-servere
         # This is purely to improve the UX as nbd-server just quits when it
@@ -64,7 +64,7 @@ def start_nbd_server(device: str, replace: bool, ip: str = "172.16.42.2", port: 
             test_socket.close()
             break
 
-        logging.info("Found postmarketOS device, serving image...")
+        logging.info("Found Nura device, serving image...")
         pmb.chroot.root(
             ["nbd-server", f"{ip}@{port}", rootfs_path, "-d"], check=False, disable_timeout=True
         )

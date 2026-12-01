@@ -153,5 +153,5 @@ def frontend(action: str, hook: str | None) -> None:
             raise PackagingError("Failed to rebuild initramfs. Broken hook?") from exception
 
     if action in ["ls", "extract"]:
-        link = "https://wiki.postmarketos.org/wiki/Initramfs_development"
+        link = "https://wiki.nura.eco/wiki/Initramfs_development"
         logging.info(f"See also: <{link}>")

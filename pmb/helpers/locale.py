@@ -6,7 +6,7 @@ from typing import Final
 from pmb.helpers import logging
 
 """
-Helper used to configure locale-related settings in pmOS installation.
+Helper used to configure locale-related settings in Nura installation.
 
 Locale and layout information is taken from:
 * https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes

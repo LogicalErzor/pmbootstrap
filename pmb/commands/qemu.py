@@ -76,7 +76,7 @@ def command_qemu(
     img_path: Path,
     img_path_2nd: Path | None = None,
 ) -> tuple[list[str | Path], Env]:
-    """Generate the full qemu command with arguments to run postmarketOS"""
+    """Generate the full qemu command with arguments to run Nura"""
     chroot_native = Chroot.native()
     chroot_target = Chroot.buildroot(arch)
 
@@ -379,7 +379,7 @@ def qemu(
     use_qemu_kvm: bool,
     use_qemu_tablet: bool,
 ) -> None:
-    """Run a postmarketOS image in qemu"""
+    """Run a Nura image in qemu"""
     config = get_context().config
     device = config.device
     arch = pmb.parse.deviceinfo().arch
@@ -397,7 +397,7 @@ def qemu(
         install_depends(arch)
     install_efi_image(arch)
 
-    logging.info("Running postmarketOS in QEMU VM (" + arch.qemu_system() + ")")
+    logging.info("Running Nura in QEMU VM (" + arch.qemu_system() + ")")
 
     qemu, env = command_qemu(
         config,
@@ -444,7 +444,7 @@ def qemu(
     if config.ui == "none":
         logging.warning(
             "WARNING: With UI=none network doesn't work"
-            " automatically: https://postmarketos.org/qemu-network"
+            " automatically: https://nura.eco/qemu-network"
         )
 
     # Run QEMU and kill it together with pmbootstrap

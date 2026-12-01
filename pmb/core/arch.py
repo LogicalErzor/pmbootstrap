@@ -149,9 +149,9 @@ class Arch(enum.Enum):
     @staticmethod
     def supported() -> set[Arch]:
         """
-        Officially supported host/target architectures for postmarketOS. Only
-        specify architectures supported by Alpine here. For cross-compiling,
-        we need to generate the "musl-$ARCH" and "gcc-$ARCH" packages (use
+        Officially supported host/target architectures for Nura. Only specify
+        architectures supported by Alpine here. For cross-compiling, we need
+        to generate the "musl-$ARCH" and "gcc-$ARCH" packages (use
         "pmbootstrap aportgen musl-armhf" etc.).
         """
         return {

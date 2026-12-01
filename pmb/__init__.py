@@ -154,13 +154,13 @@ pmbootstrap) issue tracker including the pmbootstrap log.""")
             can_print_status = False
 
         logging.info("ERROR: " + str(e))
-        logging.info("See also: <https://postmarketos.org/troubleshooting>")
+        logging.info("See also: <https://nura.eco/troubleshooting>")
         logging.debug(traceback.format_exc())
 
         print_log_hint()
         print(f"""
 Before you report this error, ensure that pmbootstrap is up to date.
-Find the latest version here: https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/tags
+Find the latest version here: https://gitlab.nura.eco/nura/pmbootstrap/-/tags
 Your version: {__version__}""")
         if can_print_status:
             print_status()

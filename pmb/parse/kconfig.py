@@ -70,7 +70,7 @@ def check_option(
     """
     Check, whether one kernel config option has a given value.
 
-    :param component: name of the component to test (postmarketOS, waydroid, …)
+    :param component: name of the component to test (Nura, waydroid, …)
     :param details: print all warnings if True, otherwise one per component
     :param config: full kernel config as string
     :param config_path: full path to kernel config file
@@ -167,7 +167,7 @@ def check_config_options_set(
     :param config_path: full path to kernel config file
     :param config_arch: architecture name (alpine format, e.g. aarch64, x86_64)
     :param options: dictionary returned by pmb.parse.kconfigcheck.read_categories().
-    :param component: name of the component to test (postmarketOS, waydroid, …)
+    :param component: name of the component to test (Nura, waydroid, …)
     :param pkgver: kernel version
     :param details: print all warnings if True, otherwise one per component
     :returns: True if the check passed, False otherwise

@@ -59,7 +59,7 @@ def get_subpartitions_size(chroot: Chroot) -> tuple[int, int]:
 def get_nonfree_packages(device: str) -> list[str]:
     """
     Get any legacy non-free subpackages in the APKBUILD.
-    Also see: https://postmarketos.org/edge/2024/02/15/default-nonfree-fw/
+    Also see: https://nura.eco/edge/2024/02/15/default-nonfree-fw/
 
     :returns: list of non-free packages to be installed. Example:
               ["device-nokia-n900-nonfree-firmware"]
@@ -208,7 +208,7 @@ def set_user(config: Config) -> None:
     Create user with UID 10000 if it doesn't exist.
     Usually the ID for the first user created is 1000, but higher ID is
     chosen here to not cause issues with existing installations. Historically,
-    this was done to avoid conflict with Android UIDs/GIDs, but pmOS has since
+    this was done to avoid conflict with Android UIDs/GIDs, but Nura has since
     dropped support for hybris/Halium.
     """
     chroot = Chroot.rootfs(config.device)
@@ -542,7 +542,7 @@ def print_firewall_info(disabled: bool) -> None:
         )
         logging.info("If/when the kernel supports it in the future, it will work automatically.")
 
-    logging.info("For more information: https://postmarketos.org/firewall")
+    logging.info("For more information: https://nura.eco/firewall")
 
 
 def generate_binary_list(chroot: Chroot, step: int) -> list[tuple[str, int]]:
@@ -1021,7 +1021,7 @@ def print_flash_info(
             "Refer to the installation instructions of your device,"
             " or the generic install instructions in the wiki."
         )
-        logging.info("https://wiki.postmarketos.org/wiki/Installation_guide#pmbootstrap_flash")
+        logging.info("https://wiki.nura.eco/wiki/Installation_guide#pmbootstrap_flash")
         return
 
     logging.info("Run the following to flash your installation to the target device:")
@@ -1134,7 +1134,7 @@ def install_recovery_zip(
     # Flash information
     logging.info("*** FLASHING INFORMATION ***")
     logging.info("Flashing with the recovery zip is explained here:")
-    logging.info("https://postmarketos.org/recoveryzip")
+    logging.info("https://nura.eco/recoveryzip")
 
 
 def get_selected_providers(packages: list[str]) -> list[str]:

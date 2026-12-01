@@ -48,7 +48,7 @@ def kernel(
     ):
         raise NonBugError(
             "deviceinfo_header_version >= 3 is currently only supported with fastboot. See also:"
-            " <https://postmarketos.org/deviceinfo>"
+            " <https://nura.eco/deviceinfo>"
         )
 
     # Generate the paths and run the flasher
@@ -86,7 +86,7 @@ def kernel(
             )
 
     logging.info("You will get an IP automatically assigned to your USB interface shortly.")
-    logging.info("Then you can connect to your device using ssh after pmOS has booted:")
+    logging.info("Then you can connect to your device using ssh after Nura has booted:")
     logging.info(f"ssh {get_context().config.user}@{pmb.config.default_ip}")
     logging.info(
         "NOTE: If you enabled full disk encryption, you should make"

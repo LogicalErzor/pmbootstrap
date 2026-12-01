@@ -63,7 +63,7 @@ def properties(
             return (prefix, folder, True)
 
     logging.info(
-        "NOTE: aportgen is for generating postmarketOS specific aports, such as the cross-compiler "
+        "NOTE: aportgen is for generating Nura specific aports, such as the cross-compiler "
         "related packages or the linux kernel fork packages."
     )
     logging.info(

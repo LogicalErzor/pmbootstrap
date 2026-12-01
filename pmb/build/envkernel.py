@@ -168,8 +168,8 @@ def run_abuild(
         raise RuntimeError(
             "No '.output' dir found in your kernel source dir. Compile the "
             f"{context.config.device} kernel first and then try again. See "
-            "https://postmarketos.org/envkernel for details. If building on your host and only "
-            "using --envkernel for packaging, make sure you have O=.output as an argument to make."
+            "https://nura.eco/envkernel for details. If building on your host and only using "
+            "--envkernel for packaging, make sure you have O=.output as an argument to make."
         )
 
     # Create working directory for abuild

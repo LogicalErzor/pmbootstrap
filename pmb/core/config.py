@@ -66,9 +66,9 @@ class Config:
         "alpine_custom": "none",
         "alpine": "http://cdn.alpinelinux.org/",
         "pmaports_custom": "none",
-        "pmaports": "http://mirror.postmarketos.org/postmarketos/",
+        "pmaports": "http://mirror.nura.eco/postmarketos/",
         "systemd_custom": "none",
-        "systemd": "http://mirror.postmarketos.org/postmarketos/extra-repos/systemd/",
+        "systemd": "http://mirror.nura.eco/postmarketos/extra-repos/systemd/",
     }
     qemu_redir_stdio: bool = False
     service_manager: ServiceManagerConfig = ServiceManagerConfig.DEFAULT

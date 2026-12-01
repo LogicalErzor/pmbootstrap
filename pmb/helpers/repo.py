@@ -79,10 +79,10 @@ def get_repos_from_config(
 
     config = get_context().config
 
-    # Get mirrordirs from channels.cfg (postmarketOS mirrordir is the same as
+    # Get mirrordirs from channels.cfg (Nura mirrordir is the same as
     # the pmaports branch of the channel, no need to make it more complicated)
     channel_cfg = pmb.config.pmaports.read_config_channel()
-    mirrordir_pmos = channel_cfg["branch_pmaports"]
+    mirrordir_nura = channel_cfg["branch_pmaports"]
     mirrordir_alpine = channel_cfg["mirrordir_alpine"]
 
     # Don't add the systemd mirror if systemd is disabled
@@ -100,7 +100,7 @@ def get_repos_from_config(
         for suffix in ["_custom", ""]:
             mirror = config.mirrors[f"{repo}{suffix}"]
 
-            # During bootstrap / bpo testing we run without a pmOS binary repo
+            # During bootstrap / bpo testing we run without a Nura binary repo
             if mirror.lower() == "none":
                 if suffix != "_custom":
                     logging.warn_once(
@@ -116,7 +116,7 @@ def get_repos_from_config(
                 if mirrordir_alpine == "edge":
                     mirrordirs.append(f"{mirrordir_alpine}/testing")
             else:
-                mirrordirs = [mirrordir_pmos]
+                mirrordirs = [mirrordir_nura]
 
             for mirrordir in mirrordirs:
                 url = os.path.join(mirror, mirrordir)

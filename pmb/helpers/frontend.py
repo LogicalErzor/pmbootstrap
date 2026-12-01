@@ -10,7 +10,7 @@ def _parse_flavor(device: str, autoinstall: bool = True) -> str:
 
     :param autoinstall: make sure that at least one kernel flavor is installed
     """
-    # Install a kernel and get its "flavor", where flavor is a pmOS-specific
+    # Install a kernel and get its "flavor", where flavor is a Nura-specific
     # identifier that is typically in the form
     # "postmarketos-<manufacturer>-<device/chip>", e.g.
     # "postmarketos-qcom-sdm845"

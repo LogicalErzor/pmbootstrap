@@ -149,7 +149,7 @@ def read_config_channel() -> pmb.helpers.git.ChannelInfo:
     """
     Get the properties of the currently active channel in pmaports.git.
 
-    As specified in channels.cfg (https://postmarketos.org/channels.cfg).
+    As specified in channels.cfg (https://nura.eco/channels.cfg).
 
     :returns: {"description: ...,
                "branch_pmaports": ...,
@@ -175,7 +175,7 @@ def read_config_channel() -> pmb.helpers.git.ChannelInfo:
     logging.info(
         "NOTE: as workaround, you may pass --config-channels with a"
         " custom channels.cfg. Reference:"
-        " https://postmarketos.org/channels.cfg"
+        " https://nura.eco/channels.cfg"
     )
     raise RuntimeError(
         f"Current branch '{branch}' of pmaports.git is on"

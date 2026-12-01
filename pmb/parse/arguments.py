@@ -111,10 +111,9 @@ def arguments_install(subparser: argparse._SubParsersAction[argparse.ArgumentPar
     group_desc = ret.add_argument_group(
         "optional image type",
         "Format of the resulting image. Default is generating a combined image"
-        " of the postmarketOS boot and root partitions (--no-split). (If the"
-        " device's deviceinfo_flash_method requires separate boot and root"
-        " partitions, then --split is the default.) Related:"
-        " https://postmarketos.org/partitions",
+        " of the Nura boot and root partitions (--no-split). (If the device's"
+        " deviceinfo_flash_method requires separate boot and root partitions,"
+        " then --split is the default.) Related: https://nura.eco/partitions",
     )
     group: argparse._ActionsContainer = group_desc.add_mutually_exclusive_group()
     group.add_argument(
@@ -138,7 +137,7 @@ def arguments_install(subparser: argparse._SubParsersAction[argparse.ArgumentPar
     )
     group.add_argument(
         "--android-recovery-zip",
-        help="generate TWRP flashable zip (recommended read: https://postmarketos.org/recoveryzip)",
+        help="generate TWRP flashable zip (recommended read: https://nura.eco/recoveryzip)",
         action="store_true",
         dest="android_recovery_zip",
     )
@@ -573,9 +572,7 @@ def arguments_newapkbuild(subparser: argparse._SubParsersAction[argparse.Argumen
     kept the same as in "newapkbuild -h".
     """
     sub = subparser.add_parser("newapkbuild", help="get a template to package new software")
-    sub.add_argument(
-        "--folder", help="set postmarketOS aports folder (default: main)", default="main"
-    )
+    sub.add_argument("--folder", help="set Nura aports folder (default: main)", default="main")
 
     # Passthrough: Strings (e.g. -d "my description")
     for entry in pmb.config.newapkbuild_arguments_strings:
@@ -703,7 +700,7 @@ def arguments_status(
 def arguments_netboot(
     subparser: argparse._SubParsersAction[argparse.ArgumentParser],
 ) -> argparse.ArgumentParser:
-    ret = subparser.add_parser("netboot", help="launch nbd server with pmOS rootfs")
+    ret = subparser.add_parser("netboot", help="launch nbd server with Nura rootfs")
     sub = ret.add_subparsers(dest="action_netboot")
     sub.required = True
 
@@ -825,7 +822,7 @@ def get_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-p",
         "--aports",
-        help="postmarketos aports (pmaports) path",
+        help="nura aports (pmaports) path",
         type=lambda x: [Path(p.strip()) for p in x.split(",")],
     )
     parser.add_argument(
@@ -1111,7 +1108,7 @@ def get_parser() -> argparse.ArgumentParser:
     # Action: aportgen
     aportgen = sub.add_parser(
         "aportgen",
-        help="generate a postmarketOS specific package build recipe (aport/APKBUILD)",
+        help="generate a Nura specific package build recipe (aport/APKBUILD)",
     )
     aportgen_fork_alpine = aportgen.add_mutually_exclusive_group()
     aportgen_fork_alpine.add_argument(

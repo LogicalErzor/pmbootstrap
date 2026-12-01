@@ -53,7 +53,7 @@ def check_build_for_arch(pkgname: str, arch: Arch) -> bool:
         logging.debug(
             pkgname + ": found pmaport (" + pmaport_version + ") and"
             " binary package (" + binary.version + ", from"
-            " postmarketOS or Alpine), but pmaport can't be built"
+            " Nura or Alpine), but pmaport can't be built"
             f" for {arch} -> using binary package"
         )
         return False

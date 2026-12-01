@@ -143,7 +143,7 @@ def bootimg(path: Path) -> Bootimg:
                 raise RuntimeError(
                     "File is a Kernel image, you might need the"
                     " 'heimdall-isorec' flash method. See also:"
-                    " <https://wiki.postmarketos.org/wiki/"
+                    " <https://wiki.nura.eco/wiki/"
                     "Deviceinfo_flash_methods>"
                 )
             else:

@@ -141,7 +141,7 @@ def extract(version: str, apk_path: Path) -> None:
             f"Downloaded apk-tools-static-{version}.apk, but the apk binary inside that package"
             f" reports to be version: {version_bin}! This could potentially be caused by a"
             " downgrade attack from a malicious server or a bug in pmbootstrap. You can try"
-            " switching servers, see https://docs.postmarketos.org/pmbootstrap/mirrors.html"
+            " switching servers, see https://docs.nura.eco/pmbootstrap/mirrors.html"
         )
 
     # Move it to the right path

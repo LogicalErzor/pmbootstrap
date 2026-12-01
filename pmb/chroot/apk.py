@@ -196,7 +196,7 @@ def install(
     packages: Collection[str], chroot: Chroot, build: bool = True, quiet: bool = False
 ) -> None:
     """
-    Install packages from pmbootstrap's local package index or the pmOS/Alpine
+    Install packages from pmbootstrap's local package index or the Nura/Alpine
     binary package mirrors. Iterate over all dependencies recursively, and
     build missing packages as necessary.
 

@@ -81,7 +81,7 @@ def _parse_kernel_suffix(info: dict[str, str], device: str, kernel: str | None) 
     """
     Remove the kernel suffix (as selected in 'pmbootstrap init') from
     deviceinfo variables. Related:
-    https://wiki.postmarketos.org/wiki/Device_specific_package#Multiple_kernels
+    https://wiki.nura.eco/wiki/Device_specific_package#Multiple_kernels
 
     :param info: deviceinfo dict, e.g.:
                  {"a": "first",
@@ -143,14 +143,14 @@ def deviceinfo(device: str | None = None, kernel: str | None = None) -> Devicein
     if not path:
         raise NonBugError(
             f"Device '{device}' not found. Run 'pmbootstrap init' to start a new device port or to "
-            "choose another device. It may have been renamed, see <https://postmarketos.org/renamed>"
+            "choose another device. It may have been renamed, see <https://nura.eco/renamed>"
         )
 
     return Deviceinfo(path, kernel)
 
 
 class Deviceinfo:
-    """Variables from deviceinfo. Reference: <https://postmarketos.org/deviceinfo>"""
+    """Variables from deviceinfo. Reference: <https://nura.eco/deviceinfo>"""
 
     path: Path
     # general

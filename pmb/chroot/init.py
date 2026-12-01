@@ -46,7 +46,7 @@ def mark_in_chroot(chroot: Chroot = Chroot.native()) -> None:
 
 def init_keys() -> None:
     """
-    All Alpine and postmarketOS repository keys are shipped with pmbootstrap.
+    All Alpine and Nura repository keys are shipped with pmbootstrap.
     Copy them into $WORK/config_apk_keys, which gets mounted inside the various
     chroots as /etc/apk/keys.
 

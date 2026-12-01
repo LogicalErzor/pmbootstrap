@@ -18,7 +18,7 @@ from pmb.types import CrossCompile, Env, RunOutputTypeDefault, WithExtraRepos
 class BootstrapStage(enum.IntEnum):
     """
     Pass a BOOTSTRAP= environment variable with the given value to abuild. See
-    bootstrap_1 etc. at https://postmarketos.org/pmaports.cfg for details.
+    bootstrap_1 etc. at https://nura.eco/pmaports.cfg for details.
     """
 
     NONE = 0

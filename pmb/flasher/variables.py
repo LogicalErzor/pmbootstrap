@@ -22,7 +22,7 @@ def variables(
 
     # TODO Remove _partition_system deviceinfo support once pmaports has been
     # updated and minimum pmbootstrap version bumped.
-    # See also https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/issues/2243
+    # See also https://gitlab.nura.eco/nura/pmbootstrap/-/issues/2243
 
     partition_kernel: str | None
     partition_vendor_boot: str | None

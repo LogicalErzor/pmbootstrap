@@ -197,7 +197,7 @@ def ask_for_pmaports_path(default: Path) -> Path:
 
 def ask_for_channel(config: Config) -> str:
     """
-    Ask for the postmarketOS release channel.
+    Ask for the Nura release channel.
     The channel dictates, which pmaports branch pmbootstrap will check out,
     and which repository URLs will be used when initializing chroots.
 
@@ -207,7 +207,7 @@ def ask_for_channel(config: Config) -> str:
     count = len(channels_cfg["channels"])
 
     # list channels
-    logging.info("Choose the postmarketOS release channel.")
+    logging.info("Choose the Nura release channel.")
     logging.info(f"Available ({count}):")
     # Only show the first 3 releases. This includes edge, the latest supported
     # release plus one. Should be a good solution until new needs arrive when
@@ -259,7 +259,7 @@ def ask_for_ui(deviceinfo: Deviceinfo) -> str:
         logging.info(
             f"NOTE: {hidden_ui_count} UIs are hidden because"
             ' "deviceinfo_drm" is not set (see'
-            " https://postmarketos.org/deviceinfo)."
+            " https://nura.eco/deviceinfo)."
         )
     while True:
         ret = pmb.helpers.cli.ask(
@@ -544,7 +544,7 @@ def ask_for_device(context: Context, channel: str) -> ChosenDevice:
             " available on the 'edge' branch; if you selected a stable branch, run pmbootstrap init again"
             " and select 'edge'.\n"
             "* If the device is supported by a generic port, type in the vendor and codename of the generic port.\n\n"
-            "If you want to create a new device port, follow the guide at <https://postmarketos.org/porting/>."
+            "If you want to create a new device port, follow the guide at <https://nura.eco/porting/>."
         )
 
     vendors = sorted(pmb.helpers.devices.list_vendors())
@@ -608,7 +608,7 @@ def ask_for_device(context: Context, channel: str) -> ChosenDevice:
         if device_path is None:
             if device == context.config.device:
                 raise NonBugError(
-                    "This device does not exist anymore, check <https://postmarketos.org/renamed>"
+                    "This device does not exist anymore, check <https://nura.eco/renamed>"
                     " to see if it was renamed"
                 )
 
@@ -648,7 +648,7 @@ def ask_for_device(context: Context, channel: str) -> ChosenDevice:
                 continue
         elif device_category == pmb.helpers.devices.DeviceCategory.DOWNSTREAM:
             logging.info(
-                f"WARNING: {device} is a downstream port! Expect missing and broken features. See https://wiki.postmarketos.org/wiki/Downstream_kernel_specific_package"
+                f"WARNING: {device} is a downstream port! Expect missing and broken features. See https://wiki.nura.eco/wiki/Downstream_kernel_specific_package"
             )
             if not pmb.helpers.cli.confirm():
                 continue
@@ -738,7 +738,7 @@ def ask_for_mirror() -> str:
     regex = "^(?:[1-9][0-9]*|best)$"  # single non-zero number only
 
     s = pmb.helpers.http.download(
-        "https://postmarketos.org/mirrors.json", "pmos_mirrors", cache=False
+        "https://nura.eco/mirrors.json", "pmos_mirrors", cache=False
     ).read_text()
 
     logging.info("list of available mirrors:")
@@ -822,12 +822,12 @@ def ask_for_ssh_keys(ssh_key_glob: str, default: bool) -> bool:
     keys = glob.glob(os.path.expanduser(ssh_key_glob))
     if not keys:
         logging.info("NOTE: No SSH public keys found to copy to the device.")
-        logging.info("See https://postmarketos.org/ssh-key-glob for more information.")
+        logging.info("See https://nura.eco/ssh-key-glob for more information.")
         return False
     logging.info(f"SSH public keys found ({len(keys)}):")
     for key in keys:
         logging.info(f"* {key}")
-    logging.info("See https://postmarketos.org/ssh-key-glob for more information.")
+    logging.info("See https://nura.eco/ssh-key-glob for more information.")
     return pmb.helpers.cli.confirm(
         "Would you like to copy these public keys to the device?", default=default
     )
@@ -836,7 +836,7 @@ def ask_for_ssh_keys(ssh_key_glob: str, default: bool) -> bool:
 def ask_build_pkgs_on_install(default: bool) -> bool:
     logging.info(
         "After pmaports are changed, the binary packages may be outdated. If you want to install"
-        " postmarketOS without changes, reply 'n' for a faster installation."
+        " Nura without changes, reply 'n' for a faster installation."
     )
     return pmb.helpers.cli.confirm(
         "Build outdated packages during 'pmbootstrap install'?", default=default
