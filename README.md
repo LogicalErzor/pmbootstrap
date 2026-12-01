@@ -1,12 +1,12 @@
 # pmbootstrap
 
 Sophisticated chroot/build/flash tool to develop and install
-[postmarketOS](https://postmarketos.org).
+[Nura](https://nura.eco).
 
 ## Development
 
 Find the location of the upstream repository for pmbootstrap on the
-[postmarketOS homepage](https://postmarketos.org/source-code/).
+[Nura homepage](https://nura.eco/source-code/).
 
 Run CI scripts locally with:
 
@@ -22,7 +22,7 @@ pytest -vv ./test/test_keys.py
 
 ## Issues
 
-[Issues are being tracked in the GitLab issue tracker](https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/issues).
+[Issues are being tracked in the GitLab issue tracker](https://gitlab.nura.eco/nura/pmbootstrap/-/issues).
 
 ## Requirements
 
@@ -30,9 +30,9 @@ pytest -vv ./test/test_keys.py
   * [Windows subsystem for Linux
     (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) does
     **not** work! Please use [VirtualBox](https://www.virtualbox.org/) instead.
-  * [Linux kernel 3.17 or higher](https://postmarketos.org/oldkernel)
+  * [Linux kernel 3.17 or higher](https://nura.eco/oldkernel)
   * Note: kernel versions between 5.8.8 and 6.0 might [have issues with
-    parted](https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/issues/2309).
+    parted](https://gitlab.nura.eco/nura/pmbootstrap/-/issues/2309).
   * /tmp must be mounted with the `exec` flag. Mounting it with `noexec` breaks
     pmbootstrap. This is chiefly a concern for "hardened" kernels and OS:es. If
     you insist on having the `noexec` flag set, you can work around this issue
@@ -50,16 +50,16 @@ pytest -vv ./test/test_keys.py
 ## Relation to pmaports
 
 For pmbootstrap to be useful, it needs to maintain a local copy of the
-[pmaports](https://gitlab.postmarketos.org/postmarketOS/pmaports) repository
-where postmarketOS-specific packages are maintained. This is set up
+[pmaports](https://gitlab.nura.eco/nura/pmaports) repository
+where Nura-specific packages are maintained. This is set up
 automatically, but the local copy of pmaports does not automatically get
 updated. To update it, you can run `$ pmbootstrap pull`.
 
-The latest pmbootstrap version works with currently [active postmarketOS
-releases](https://wiki.postmarketos.org/wiki/Releases). Attempting to use
-pmboostrap with old postmarketOS versions (old pmaports branches) may result in
+The latest pmbootstrap version works with currently [active Nura
+releases](https://docs.nura.eco/pmaports/main/releases.html). Attempting to use
+pmboostrap with old Nura versions (old pmaports branches) may result in
 failures and is not supported. See `pmbootstrap_min_version` in
-[pmaports.cfg](https://wiki.postmarketos.org/wiki/Pmaports.cfg_reference) for
+[pmaports.cfg](https://wiki.nura.eco/wiki/Pmaports.cfg_reference) for
 the oldest supported pmbootstrap version for a given pmaports revision. The
 upper bound is not documented.
 
@@ -69,10 +69,10 @@ work with it.
 
 ## Usage Examples
 
-Please refer to the [postmarketOS wiki](https://wiki.postmarketos.org) for
+Please refer to the [Nura wiki](https://wiki.nura.eco) for
 in-depth coverage of topics such as [porting to a new
-device](https://wiki.postmarketos.org/wiki/Porting_to_a_new_device) or
-[installation](https://wiki.postmarketos.org/wiki/Installation_guide). The help
+device](https://wiki.nura.eco/wiki/Porting_to_a_new_device) or
+[installation](https://wiki.nura.eco/wiki/Installation). The help
 output (`pmbootstrap -h`) has detailed usage instructions for every command.
 Read on for some generic examples of what can be done with `pmbootstrap`.
 
@@ -129,7 +129,7 @@ pmbootstrap checksum hello-world
 Generate a template for a new package:
 
 ```sh
-pmbootstrap newapkbuild "https://gitlab.postmarketos.org/postmarketOS/tinydm/-/archive/1.2.0/tinydm-1.2.0.tar.gz"
+pmbootstrap newapkbuild "https://gitlab.nura.eco/nura/tinydm/-/archive/1.2.0/tinydm-1.2.0.tar.gz"
 ```
 
 #### Default architecture
@@ -179,7 +179,7 @@ pmbootstrap zap
 ### Device Porting Assistance
 
 Analyze Android
-[`boot.img`](https://wiki.postmarketos.org/wiki/Glossary#boot.img) files (also
+[`boot.img`](https://wiki.nura.eco/wiki/Glossary#boot.img) files (also
 works with recovery OS images like TWRP):
 
 ```sh
