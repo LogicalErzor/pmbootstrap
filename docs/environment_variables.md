@@ -11,7 +11,7 @@ to use.
 
 When this is set to `1`, pmbootstrap will not complain if downloading an
 APKINDEX results in a 404 not found error. This is used by
-[bpo](https://build.postmarketos.org) when building a new stable repository for
+[bpo](https://build.nura.eco) when building a new stable repository for
 the first time. For example if the `x86_64` repository was already built and
 published, but the `aarch64` repository wasn't published yet.
 This is also the default behavior when building for architectures that are not
@@ -25,7 +25,7 @@ is used by bpo for image build jobs, so these jobs don't need as much space.
 ## `PMB_CHANNELS_CFG`
 
 Set this variable to the path of a copy of
-[channels.cfg](https://gitlab.postmarketos.org/postmarketOS/pmaports/-/blob/main/channels.cfg)
+[channels.cfg](https://gitlab.nura.eco/nura/pmaports/-/blob/main/channels.cfg)
 on disk to have pmbootstrap read it from there instead of `origin/main` from
 pmaports. This is used by bpo with shallow clones of pmaports, where the main
 branch may not be available (e.g. when building packages for a release branch).

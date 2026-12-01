@@ -155,11 +155,11 @@ pmbootstrap requires the following:
   * sudo, doas, or run0
   * POSIX-shell (`ash`,`bash`, `zfs` reported to work)
 
-.. _pmbootstrap: https://wiki.postmarketos.org/wiki/Pmbootstrap#Using_pmbootstrap
+.. _pmbootstrap: https://wiki.nura.eco/wiki/Pmbootstrap#Using_pmbootstrap
 
 .. _Linux (WSL): https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux
 
 .. _virtualbox: https://www.virtualbox.org/
 
-.. _oldkernel: https://postmarketos.org/oldkernel
+.. _oldkernel: https://nura.eco/oldkernel
 

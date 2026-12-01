@@ -29,7 +29,7 @@ Enable this method with `options="!pmb:crossdirect"` in the `APKBUILD`.
 This method is the most reliable, but also the slowest. We only use it if
 faster methods don't work. GTK projects using `g-ir-scanner` (*"Generating
 […].gir with a custom command"*) are currently [known to
-fail](https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/issues/2567)
+fail](https://gitlab.nura.eco/nura/pmbootstrap/-/issues/2567)
 with other methods.
 
 ### Crossdirect
@@ -42,7 +42,7 @@ Linkers and all other commands used during the build still need to run through
 QEMU and so these are still very slow.
 
 The native chroot gets mounted in the foreign arch chroot at `/native`. The
-[crossdirect](https://gitlab.postmarketos.org/postmarketOS/pmaports/-/blob/main/cross/crossdirect/APKBUILD)
+[crossdirect](https://gitlab.nura.eco/nura/pmaports/-/blob/main/cross/crossdirect/APKBUILD)
 package gets installed into the native chroot and creates wrapper scripts
 pointing to the cross compilers. When building packages for `armv7`, the build
 runs in the foreign chroot and `PATH` will get prepended with
@@ -94,7 +94,7 @@ Rust packages can either be built with QEMU only, or with the crossdirect
 method. **Now that we have cross-native2 it makes more sense to try to get
 rust support working there as it will be faster and more reliable.** Rust
 support in crossdirect is still experimental.
-[pmaports!4234](https://gitlab.postmarketos.org/postmarketOS/pmaports/-/merge_requests/4234)
+[pmaports!4234](https://gitlab.nura.eco/nura/pmaports/-/merge_requests/4234)
 (cross/crossdirect: improve rust handling) describes some of the problems with
 this approach.
 

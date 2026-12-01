@@ -12,7 +12,7 @@ From package manager
 
 .. code-block::
 
-   Alpine Linux, postmarketOS:
+   Alpine Linux, Nura:
    # apk add pmbootstrap
    Arch Linux:
    # pacman -S pmbootstrap
@@ -40,7 +40,7 @@ Follow this section if your Linux distribution doesn't have pmbootstrap packaged
 
 .. code-block::
    
-   $ git clone --depth=1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git
+   $ git clone --depth=1 https://gitlab.nura.eco/nura/pmbootstrap.git
    $ mkdir -p ~/.local/bin
    $ ln -s "$PWD/pmbootstrap/pmbootstrap.py" ~/.local/bin/pmbootstrap
    $ pmbootstrap --version
@@ -61,9 +61,9 @@ On other operating systems
 
 Running pmbootstrap on other operating systems than Linux is not supported. If you run another OS, consider setting up a virtual machine with Linux. 
 
-Some people also made it work with WSL, see the `Windows FAQ`_ in the pmOS-Wiki. 
+Some people also made it work with WSL, see the `Windows FAQ`_ in the Nura Wiki. 
 But again, it's not officially supported - we recommend getting some sort of Linux install instead and running it there.
 
-.. _Windows FAQ: https://wiki.postmarketos.org/wiki/Windows_FAQ
+.. _Windows FAQ: https://wiki.nura.eco/wiki/Windows_FAQ
 
 .. [1] `ash`, `bash` and `zsh` are reported fine with pmbootstrap, `Nushell` has been reported to cause issues with the fde-integration
