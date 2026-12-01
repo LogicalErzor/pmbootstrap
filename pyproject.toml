@@ -6,9 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "pmbootstrap"
 dynamic = ["version"]
 authors = [
-  {name = "postmarketOS Developers", email="info@postmarketos.org"}
+  {name = "Nura Developers", email="info@postmarketos.org"}
 ]
-description = "A sophisticated chroot / build / flash tool to develop and install postmarketOS'"
+description = "A sophisticated chroot / build / flash tool to develop and install Nura"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 requires-python = ">=3.10"
@@ -21,7 +21,7 @@ test = ["pytest"]
 completion = ["argcomplete"]
 
 [project.urls]
-Homepage = "https://www.postmarketos.org"
+Homepage = "https://www.nura.eco"
 
 [tool.setuptools.dynamic]
 version = {attr =  "pmb.__version__"}
