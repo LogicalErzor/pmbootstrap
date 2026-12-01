@@ -1,10 +1,10 @@
 # Contributing
 
 pmbootstrap development is being discussed in
-[#postmarketOS-devel](https://wiki.postmarketos.org/wiki/Matrix_and_IRC).
+[#nura-devel](https://wiki.nura.eco/wiki/Matrix_and_IRC).
 
 The usual [rules for
-merging](https://wiki.postmarketos.org/wiki/Rules_for_merging) apply to this
+merging](https://wiki.nura.eco/wiki/Rules_for_merging) apply to this
 repository.
 
 ## CI scripts
@@ -77,7 +77,7 @@ as an extension.
 
 This contains the arguments passed to pmbootstrap, and some additional data. See
 `pmb/helpers/args.py` for details. This is a legacy construct, see
-[#1879](https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/issues/1879).
+[#1879](https://gitlab.nura.eco/nura/pmbootstrap/-/issues/1879).
 
 ### Executing commands
 
