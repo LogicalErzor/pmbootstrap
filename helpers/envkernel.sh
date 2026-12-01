@@ -346,7 +346,7 @@ update_prompt() {
 
 set_deactivate() {
 	cmd="_deactivate() {"
-	cmd="$cmd unset POSTMARKETOS_ENVKERNEL_ENABLED;"
+	cmd="$cmd unset NURA_ENVKERNEL_ENABLED;"
 	if [ -n "$pmbootstrap_dir" ]; then
 		cmd="$cmd unalias pmbootstrap pmbroot;"
 	fi
@@ -373,7 +373,7 @@ set_reactivate() {
 }
 
 check_and_deactivate() {
-	if [ "$POSTMARKETOS_ENVKERNEL_ENABLED" = 1 ]; then
+	if [ "$NURA_ENVKERNEL_ENABLED" = 1 ]; then
 		# we already are running in envkernel
 		deactivate
 	fi
@@ -452,7 +452,7 @@ main() {
 		set_deactivate &&
 		set_reactivate; then
 
-		POSTMARKETOS_ENVKERNEL_ENABLED=1
+		NURA_ENVKERNEL_ENABLED=1
 
 		# Success
 		echo "pmbootstrap envkernel.sh activated successfully."
@@ -470,7 +470,7 @@ main() {
 		echo " * run 'deactivate' to revert all env changes"
 	else
 		# Failure
-		echo "See also: <https://postmarketos.org/troubleshooting>"
+		echo "See also: <https://nura.eco/troubleshooting>"
 		return 1
 	fi
 }
