@@ -1,11 +1,11 @@
-# Reference: <https://postmarketos.org/devicepkg>
+# Reference: <https://nura.eco/devicepkg>
 # Maintainer: Minecrell <minecrell@minecrell.net>
 # Co-Maintainer: Oliver Smith <ollieparanoid@postmarketos.org>
 pkgname=device-qemu-amd64
 pkgver=6
 pkgrel=3
 pkgdesc="Simulated device in QEMU (x86_64)"
-url="https://postmarketos.org"
+url="https://nura.eco"
 arch="x86_64"
 license="MIT"
 depends="postmarketos-base systemd-boot"

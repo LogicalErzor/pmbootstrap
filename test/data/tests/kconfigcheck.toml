@@ -186,7 +186,7 @@ NF_NAT = true
 POSIX_MQUEUE = true
 BLK_DEV_DM = true  # Storage Drivers
 DUMMY = true  # Network Drivers
-# USER_NS = true  # This is already in pmOS kconfig check
+# USER_NS = true  # This is already in Nura kconfig check
 BLK_CGROUP = true  # Optional section
 BLK_DEV_THROTTLING = true  # Optional section
 CGROUP_PERF = true  # Optional section
@@ -198,7 +198,7 @@ IP_VS_NFCT = true  # Optional section
 IP_VS_PROTO_TCP = true  # Optional section
 IP_VS_PROTO_UDP = true  # Optional section
 IP_VS_RR = true  # Optional section
-# EXT4_FS = true  # This is already in pmOS kconfig check
+# EXT4_FS = true  # This is already in Nura kconfig check
 EXT4_FS_POSIX_ACL = true  # Optional section
 EXT4_FS_SECURITY = true  # Optional section
 ["category:containers".">=3.2"."all"]
@@ -243,7 +243,7 @@ CRYPTO_LZ4 = true
 LZ4_COMPRESS = true
 SWAP = true
 
-# netboot: https://postmarketos.org/netboot
+# netboot: https://nura.eco/netboot
 ["category:netboot".">=0.0.0"."all"]
 BLK_DEV_NBD = true
 
@@ -300,7 +300,7 @@ UCLAMP_TASK = true  # Scheduler hints
 UCLAMP_TASK_GROUP = true  # Scheduler hints
 UHID = true  # e.g. Bluetooth input devices
 USB_STORAGE = true  # USB mass storage devices
-RT_GROUP_SCHED = false  # https://gitlab.postmarketos.org/postmarketOS/pmaports/-/issues/2652
+RT_GROUP_SCHED = false  # https://gitlab.nura.eco/nura/pmaports/-/issues/2652
 
 # uefi: proper modern booting
 ["category:uefi".">=0.0.0"."all"]

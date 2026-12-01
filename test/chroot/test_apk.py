@@ -122,7 +122,7 @@ def test_install_run_apk_provider_conflict(
     """
     Test that locally built packages that provide a dependency should
     not be force-installed if apk resolved a different provider.
-    https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/issues/2734
+    https://gitlab.nura.eco/nura/pmbootstrap/-/issues/2734
     """
     from pmb.chroot.apk import install_run_apk
 
